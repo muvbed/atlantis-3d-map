@@ -27,7 +27,7 @@ export function MapFailure(props: MapFailureProps) {
     return (
         <div
             role="alert"
-            className="flex h-screen items-center justify-center bg-slate-950 p-6 text-center text-white"
+            className="flex h-full items-center justify-center bg-slate-950 p-6 text-center text-white"
         >
             <div className="max-w-md">
                 <h2 className="mb-4 text-2xl font-bold">

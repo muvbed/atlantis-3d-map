@@ -33,7 +33,7 @@ export default function RootLayout({
         <html lang="ru" className={`${travels.variable} ${backwards.variable}`}>
             <body>
                 <BigLoader />
-                <main className="min-h-[100vh]">{children}</main>
+                <main>{children}</main>
                 <YandexMetrika />
             </body>
         </html>

@@ -3,15 +3,11 @@ name: Deploy to GitHub Pages
 on:
     push:
         branches: [master]
-    pull_request:
-    workflow_dispatch:
 
 permissions:
     contents: read
 
-concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
+concurrency: pages
 
 jobs:
     build:
@@ -31,20 +27,15 @@ jobs:
               env:
                   GITHUB_PAGES: true
             - uses: actions/upload-pages-artifact@v5
-              if: github.event_name != 'pull_request'
               with:
                   path: out
 
     deploy:
-        if: github.event_name != 'pull_request'
         needs: build
         runs-on: ubuntu-latest
         permissions:
             pages: write
             id-token: write
-        environment:
-            name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
+        environment: github-pages
         steps:
-            - id: deployment
-              uses: actions/deploy-pages@v5
+            - uses: actions/deploy-pages@v5

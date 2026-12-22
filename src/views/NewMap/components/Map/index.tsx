@@ -11,7 +11,7 @@ interface MapProps {
 }
 
 const Map: FC<MapProps> = ({ mapCardsData }) => (
-    <div className="h-screen w-screen">
+    <div className="h-dvh w-screen">
         <ErrorBoundary fallback={<MapFailure />}>
             <Scene mapCardsData={mapCardsData} />
         </ErrorBoundary>

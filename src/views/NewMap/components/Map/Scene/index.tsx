@@ -147,7 +147,7 @@ const Scene: FC<SceneProps> = ({ mapCardsData }) => {
             {!view.atOverview && !focus.flying && (
                 <button
                     onClick={focus.reset}
-                    className="absolute right-4 bottom-4 cursor-pointer rounded bg-blue-500/90 px-4 py-2 font-sans text-sm text-white shadow-lg transition hover:bg-blue-600 md:right-8 md:bottom-42"
+                    className="absolute top-4 right-4 cursor-pointer rounded bg-blue-500/90 px-4 py-2 font-sans text-sm text-white shadow-lg transition hover:bg-blue-600 md:top-auto md:right-8 md:bottom-42"
                 >
                     {t('Вернуться к общему виду', 'Back to overview')}
                 </button>
