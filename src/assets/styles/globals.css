@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+:root {
+    --gradient-page: radial-gradient(
+        858.42% 109.4% at 50% 0%,
+        #071722 0%,
+        #081e2d 12.46%,
+        #01304a 33.13%,
+        #046fa7 72.79%,
+        #71ceff 96.08%
+    );
+}
+
+@theme {
+    --color-brand-1: #1991d0;
+    --color-neutral-2: #071722;
+    --color-neutral-4: #ffffff;
+
+    --color-neutral-1-opacity-50: rgba(2, 5, 7, 0.5);
+    --color-neutral-4-opacity-10: rgba(255, 255, 255, 0.1);
+    --color-neutral-4-opacity-50: rgba(255, 255, 255, 0.5);
+}
+
+@theme inline {
+    --font-travels: var(--travels), sans-serif;
+    --font-backwards: var(--backwards), sans-serif;
+}
+
+@utility bg-gradient-3 {
+    background: var(--gradient-page);
+}
+
+html {
+    width: 100vw;
+}
+
+html,
+body {
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+}
+
+body {
+    color: #ffffff;
+    font-family: var(--travels), sans-serif;
+}

@@ -1,0 +1,49 @@
+.sliderInner div {
+    height: 100%;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--color-neutral-4);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.arrow:disabled {
+    background: var(--color-neutral-4-opacity-50);
+    backdrop-filter: blur(24px);
+    cursor: auto;
+}
+
+.left {
+    left: 25px;
+}
+
+.left svg {
+    position: absolute;
+    left: 20px;
+    transform: rotate(-180deg);
+}
+
+.right {
+    right: 25px;
+}
+
+.right svg {
+    position: absolute;
+    right: 20px;
+}
+
+@media (max-width: 768px) {
+    .arrow {
+        display: none;
+    }
+}
