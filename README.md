@@ -19,7 +19,7 @@ yarn dev
 
 При каждом пуше в `master` GitHub Actions (`.github/workflows/deploy.yml`)
 проверяет код, собирает статическую версию и публикует её на
-https://muvbed.github.io/Atlantis-3D-map/. Если проверка или сборка упала, на
+https://muvbed.github.io/atlantis-3d-map/. Если проверка или сборка упала, на
 сайте остаётся прежняя версия.
 
 ## Структура
