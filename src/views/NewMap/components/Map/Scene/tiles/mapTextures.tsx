@@ -28,7 +28,7 @@ const textureBytes = ({ mipmaps }: THREE.CompressedTexture) =>
 function createLoader(gl: THREE.WebGLRenderer) {
     const manager = new THREE.LoadingManager();
     const loader = new KTX2Loader(manager)
-        .setTranscoderPath('/basis/')
+        .setTranscoderPath('basis/')
         .detectSupport(gl);
     const pool = createTexturePool(
         async (url: string) => {

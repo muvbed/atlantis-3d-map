@@ -21,7 +21,7 @@ const backwards = localFont({
 export const metadata: Metadata = {
     title: 'Атлантис',
     description: 'Интерактивная 3D-карта предприятий Атлантис',
-    metadataBase: new URL('https://atlantis.devgolive.online/'),
+    metadataBase: new URL(process.env.SITE_URL!),
 };
 
 export default function RootLayout({

@@ -15,6 +15,13 @@ yarn dev
 См. `.env.example`: `NEXT_PUBLIC_API_LINK` — адрес API, откуда берутся карточки
 предприятий (`map/enterprises/?lang=ru|en`).
 
+## Публикация на GitHub Pages
+
+При каждом пуше в `master` GitHub Actions (`.github/workflows/deploy.yml`)
+проверяет код, собирает статическую версию и публикует её на
+https://muvbed.github.io/Atlantis-3D-map/. Если проверка или сборка упала, на
+сайте остаётся прежняя версия.
+
 ## Структура
 
 - `src/app/page.tsx` — страница карты

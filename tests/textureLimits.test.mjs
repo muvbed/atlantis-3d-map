@@ -13,12 +13,12 @@ test('map and detail limits at device thresholds', () => {
     for (const limit of [2048, 4096, 7255, 7256, 8192, 10239, 10240, 16384]) {
         assert.equal(supportsMap(limit), limit >= 7256);
         assert.equal(
-            supportsTexture('/images/map/low/albedo/Frens_Build.ktx2', limit),
+            supportsTexture('images/map/low/albedo/Frens_Build.ktx2', limit),
             limit >= 10240,
         );
         assert.equal(
             supportsTexture(
-                '/images/map/low/albedo/Tile_Bsu_1_Albedo_Low.ktx2',
+                'images/map/low/albedo/Tile_Bsu_1_Albedo_Low.ktx2',
                 limit,
             ),
             limit >= 7256,

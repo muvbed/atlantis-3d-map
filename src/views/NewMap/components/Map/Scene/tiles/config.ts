@@ -8,8 +8,8 @@ type TileGroupConfig = {
     overseas?: boolean;
 };
 
-const LOW = '/images/map/low';
-const HIGH = '/images/map/high';
+const LOW = 'images/map/low';
+const HIGH = 'images/map/high';
 
 const region = (
     name: string,

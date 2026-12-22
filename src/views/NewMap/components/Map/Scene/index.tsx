@@ -117,7 +117,7 @@ const Scene: FC<SceneProps> = ({ mapCardsData }) => {
                         <FogController />
                         <MapTexturesProvider>
                             <Suspense fallback={null}>
-                                <Environment files="/images/map/hdri/sunrise.exr" />
+                                <Environment files="images/map/hdri/sunrise.exr" />
                                 <ModelGroup
                                     ground={ground}
                                     detail={view.detail}

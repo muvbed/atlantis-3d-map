@@ -1,14 +1,14 @@
 import { useGLTF } from '@react-three/drei';
 
-export const MAP_MODEL_PATH = '/models/map.glb';
+export const MAP_MODEL_PATH = 'models/map.glb';
 
 export const BUILDING_MODEL_PATHS = [
-    '/models/compl.glb',
-    '/models/FoodLim_Build.glb',
-    '/models/Frens_Build.glb',
-    '/models/bsu1.glb',
-    '/models/bsu2.glb',
-    '/models/AMilk_Build.glb',
+    'models/compl.glb',
+    'models/FoodLim_Build.glb',
+    'models/Frens_Build.glb',
+    'models/bsu1.glb',
+    'models/bsu2.glb',
+    'models/AMilk_Build.glb',
 ] as const;
 
 export const preloadModels = () => {

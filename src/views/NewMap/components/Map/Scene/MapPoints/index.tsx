@@ -26,7 +26,7 @@ interface MapPointsProps extends MarkersProps {
     showPlaces: boolean;
 }
 
-const ICON_URL = '/map-point.png';
+const ICON_URL = 'map-point.png';
 
 const viewOf = ({
     position,

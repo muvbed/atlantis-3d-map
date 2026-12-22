@@ -27,7 +27,7 @@ test('every mesh has its textures on disk', () => {
                 tile.group.maskLowPath,
                 ...tile.highUrls,
             ])
-                if (url) assert.ok(existsSync('public' + url), url);
+                if (url) assert.ok(existsSync('public/' + url), url);
         }
     }
 

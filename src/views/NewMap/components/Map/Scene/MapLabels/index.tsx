@@ -27,7 +27,7 @@ const MapLabels = ({ shown }: { shown: boolean }) => {
                     position={item.position}
                     rotation={[-Math.PI / 2, 0, item.rotation]}
                     fontSize={item.size}
-                    font={'/TT-Travels-Text-Regular.ttf'}
+                    font={'TT-Travels-Text-Regular.ttf'}
                     color="#FFFFFF"
                     anchorX="center"
                     anchorY="middle"
