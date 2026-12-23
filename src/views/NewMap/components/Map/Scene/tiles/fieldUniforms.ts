@@ -1,22 +1,18 @@
 import { Color, Uniform, type IUniform } from 'three';
-import type {
-    Field,
-    FieldGroupType,
-} from '@/views/NewMap/components/Map/Scene/fields';
 
-export function createFieldUniforms(colors: Record<FieldGroupType, string>) {
+export function createFieldUniforms(colors: Record<string, string>) {
     const uniforms: Record<string, IUniform> = {};
-    const groups = (Object.keys(colors) as FieldGroupType[]).map(key => {
+    const groups = Object.entries(colors).map(([key, color]) => {
         const suffix = key.toUpperCase();
         const intensity = new Uniform(0);
 
-        uniforms['groupColor' + suffix] = new Uniform(new Color(colors[key]));
+        uniforms['groupColor' + suffix] = new Uniform(new Color(color));
         uniforms['groupIntensity' + suffix] = intensity;
 
-        return { fields: [...key] as Field[], intensity };
+        return { fields: [...key], intensity };
     });
 
-    function update(active: readonly Field[]) {
+    function update(active: readonly string[]) {
         for (const { fields, intensity } of groups)
             intensity.value = fields.every(field => active.includes(field))
                 ? 1

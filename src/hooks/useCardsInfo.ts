@@ -4,13 +4,10 @@ import type { Language } from '@/hooks/useLanguage';
 
 const TIMEOUT_MS = 30000;
 
-const fetchCards = ([, language]: readonly [string, Language]) =>
-    getCardsInfo(language, AbortSignal.timeout(TIMEOUT_MS));
-
 export function useCardsInfo(language: Language) {
     const { data, error, isValidating, mutate } = useSWRImmutable(
-        ['cards', language] as const,
-        fetchCards,
+        language,
+        () => getCardsInfo(language, AbortSignal.timeout(TIMEOUT_MS)),
         {
             shouldRetryOnError: false,
             onError: error =>
@@ -19,7 +16,7 @@ export function useCardsInfo(language: Language) {
     );
 
     return {
-        cards: data ?? null,
+        cards: data,
         failed: Boolean(error) && !isValidating,
         retry: () => mutate(),
     };

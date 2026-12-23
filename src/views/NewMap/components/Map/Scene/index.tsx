@@ -1,14 +1,14 @@
-import { Suspense, useRef, useState, type FC } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
-import * as THREE from 'three';
+import { NeutralToneMapping } from 'three';
 import dynamic from 'next/dynamic';
 import type { CardInfo, CardsInfo } from '@/app/lib/types/types';
 import { useLanguage } from '@/hooks/useLanguage';
 import Notice from '@/components/Notice';
 import { MapFailure } from '@/views/NewMap/components/Map/MapFailure';
 import { preloadModels } from '@/views/NewMap/components/Map/Scene/models';
-import { MapTexturesProvider } from '@/views/NewMap/components/Map/Scene/tiles/mapTextures';
+import { supportsMap } from '@/views/NewMap/components/Map/Scene/tiles/limits';
 import type { BaseStatus } from '@/views/NewMap/components/Map/Scene/tiles/useTileMaterials';
 import LoadingScreen from '@/views/NewMap/components/Map/Scene/LoadingScreen';
 import MapPoints from '@/views/NewMap/components/Map/Scene/MapPoints';
@@ -34,32 +34,25 @@ import { ControlsHint } from '@/views/NewMap/components/Map/Scene/ControlsHint';
 import { MapTooltip } from '@/views/NewMap/components/Map/Scene/MapTooltip';
 import { useCameraView } from '@/views/NewMap/components/Map/Scene/useCameraView';
 import { useMapFocus } from '@/views/NewMap/components/Map/Scene/useMapFocus';
-import { useWebGLSupport } from '@/views/NewMap/components/Map/Scene/useWebGLSupport';
+import { useMaxTextureSize } from '@/views/NewMap/components/Map/Scene/useMaxTextureSize';
 
 const ModalWindow = dynamic(() => import('@/components/MapModal'));
 
 preloadModels();
 
-const CONTEXT_OPTIONS = {
-    alpha: true,
-    antialias: true,
-    stencil: false,
-    powerPreference: 'high-performance',
-} as const;
 const RENDERER_OPTIONS = {
-    ...CONTEXT_OPTIONS,
-    toneMapping: THREE.NeutralToneMapping,
+    toneMapping: NeutralToneMapping,
     toneMappingExposure: 1.5,
 };
 
 interface SceneProps {
-    mapCardsData: CardsInfo | null;
+    mapCardsData?: CardsInfo;
 }
 
-const Scene: FC<SceneProps> = ({ mapCardsData }) => {
+const Scene = ({ mapCardsData }: SceneProps) => {
     const { t } = useLanguage();
     const [ground] = useState(createGround);
-    const { canvasRef, support } = useWebGLSupport(CONTEXT_OPTIONS);
+    const { canvasRef, maxTextureSize } = useMaxTextureSize();
     const cameraRef = useRef<CameraControlsHandle>(null);
     const view = useCameraView();
     const focus = useMapFocus(cameraRef);
@@ -70,10 +63,10 @@ const Scene: FC<SceneProps> = ({ mapCardsData }) => {
     const [modalCard, setModalCard] = useState<CardInfo | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    if (support.status === 'unavailable') return <MapFailure reason="webgl" />;
+    if (maxTextureSize === null) return <MapFailure reason="webgl" />;
 
-    if (support.status === 'textures-too-small')
-        return <MapFailure reason="textures" limit={support.maxTextureSize} />;
+    if (maxTextureSize && !supportsMap(maxTextureSize))
+        return <MapFailure reason="textures" limit={maxTextureSize} />;
 
     const openCard = (card: CardInfo) => {
         setModalCard(card);
@@ -106,33 +99,32 @@ const Scene: FC<SceneProps> = ({ mapCardsData }) => {
                     background: 'linear-gradient(to bottom, #87ceeb, #E0F7FA)',
                 }}
             >
-                {support.status === 'ready' && (
+                {maxTextureSize && (
                     <>
                         <CameraControls
                             ref={cameraRef}
                             ground={ground}
+                            flying={focus.flying}
                             onChange={view.onChange}
                             onMovingChange={view.onMovingChange}
                         />
                         <FogController />
-                        <MapTexturesProvider>
-                            <Suspense fallback={null}>
-                                <Environment files="images/map/hdri/sunrise.exr" />
-                                <ModelGroup
-                                    ground={ground}
-                                    detail={view.detail}
-                                    isCameraMoving={view.moving}
-                                    activeFields={activeFields}
-                                    onBaseSettled={setBaseStatus}
-                                />
-                                <MapPoints
-                                    disabled={focus.flying}
-                                    showPlaces={!view.detail}
-                                    onSelect={focus.flyTo}
-                                />
-                                <MapLabels shown={!view.detail} />
-                            </Suspense>
-                        </MapTexturesProvider>
+                        <Suspense fallback={null}>
+                            <Environment files="images/map/hdri/sunrise.exr" />
+                            <ModelGroup
+                                ground={ground}
+                                detail={view.detail}
+                                isCameraMoving={view.moving || focus.flying}
+                                activeFields={activeFields}
+                                onBaseSettled={setBaseStatus}
+                            />
+                            <MapPoints
+                                disabled={focus.flying}
+                                showPlaces={!view.detail}
+                                onSelect={focus.flyTo}
+                            />
+                            <MapLabels shown={!view.detail} />
+                        </Suspense>
                     </>
                 )}
             </Canvas>

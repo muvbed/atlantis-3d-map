@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import type { CameraControlsImpl } from '@react-three/drei';
+import { CameraControlsImpl } from '@react-three/drei';
 import { MathUtils, type Fog } from 'three';
 import { CAMERA_DISTANCE } from '@/views/NewMap/components/Map/Scene/cameraConfig';
 
@@ -11,11 +11,11 @@ export function FogController() {
     const fogRef = useRef<Fog>(null);
 
     useFrame(({ controls }) => {
-        if (!fogRef.current || !controls) return;
+        if (!fogRef.current || !(controls instanceof CameraControlsImpl))
+            return;
 
-        const { distance } = controls as CameraControlsImpl;
         const t = MathUtils.clamp(
-            MathUtils.inverseLerp(50, CAMERA_DISTANCE.max, distance),
+            MathUtils.inverseLerp(50, CAMERA_DISTANCE.max, controls.distance),
             0,
             1,
         );

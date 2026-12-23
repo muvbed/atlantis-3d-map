@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 import type { PageMedia } from '@/app/lib/types/types';
@@ -17,7 +17,7 @@ interface SlideImageProps {
     preload: boolean;
 }
 
-const toSlides = (media: PageMedia[]): PageMedia[] => {
+const toSlides = (media: PageMedia[]) => {
     const [item] = media;
 
     if (media.length !== 1 || !item.image || !item.video) return media;
@@ -47,11 +47,10 @@ const SlideImage = ({ src, alt, preload }: SlideImageProps) => {
     );
 };
 
-const MediaVariant: FC<MediaVariantProps> = ({ mediaContent }) => {
+const MediaVariant = ({ mediaContent }: MediaVariantProps) => {
     const { t } = useLanguage();
-    const slides = toSlides(mediaContent);
 
-    const renderSlide = (item: PageMedia, index: number) => (
+    const slides = toSlides(mediaContent).map((item, index) => (
         <div key={index} className="h-full w-full">
             {item.image ? (
                 <div className="bg-neutral-4-opacity-10 relative h-full w-full">
@@ -78,14 +77,14 @@ const MediaVariant: FC<MediaVariantProps> = ({ mediaContent }) => {
                 </video>
             )}
         </div>
-    );
+    ));
 
     return (
         <div className="absolute inset-0 overflow-hidden">
             {slides.length > 1 ? (
-                <SliderComponent>{slides.map(renderSlide)}</SliderComponent>
+                <SliderComponent>{slides}</SliderComponent>
             ) : (
-                slides.length === 1 && renderSlide(slides[0], 0)
+                slides
             )}
         </div>
     );

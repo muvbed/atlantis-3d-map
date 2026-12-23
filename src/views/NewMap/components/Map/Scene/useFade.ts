@@ -18,10 +18,7 @@ export function useFade(isShown: () => boolean) {
 
         progress.current = next;
         fade.current = next * next * (3 - 2 * next);
-
-        const shown = next > 0;
-
-        if (shown !== visible) setVisible(shown);
+        setVisible(next > 0);
     });
 
     return { fade, visible };

@@ -3,6 +3,7 @@ import { Bvh, useGLTF } from '@react-three/drei';
 import { CENTER } from 'three-mesh-bvh';
 import type { Ground } from '@/views/NewMap/components/Map/Scene/ground';
 import type { Field } from '@/views/NewMap/components/Map/Scene/fields';
+import type { MapTextures } from '@/views/NewMap/components/Map/Scene/tiles/mapTextures';
 import {
     useTileMaterials,
     type BaseStatus,
@@ -11,6 +12,7 @@ import { useTileStreaming } from '@/views/NewMap/components/Map/Scene/tiles/useT
 
 interface ModelViewerProps {
     ground: Ground;
+    textures: MapTextures;
     modelPath: string;
     detail?: boolean;
     isCameraMoving?: boolean;
@@ -20,6 +22,7 @@ interface ModelViewerProps {
 
 export function ModelViewer({
     ground,
+    textures,
     modelPath,
     detail = false,
     isCameraMoving = false,
@@ -31,7 +34,12 @@ export function ModelViewer({
 
     useLayoutEffect(() => ground.register(model), [ground, model]);
 
-    const streamerRef = useTileMaterials(model, activeFields, onBaseSettled);
+    const streamerRef = useTileMaterials(
+        model,
+        textures,
+        activeFields,
+        onBaseSettled,
+    );
 
     useTileStreaming(streamerRef, detail, isCameraMoving);
 

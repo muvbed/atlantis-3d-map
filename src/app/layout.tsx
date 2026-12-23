@@ -24,11 +24,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(process.env.SITE_URL!),
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
     return (
         <html lang="ru" className={`${travels.variable} ${backwards.variable}`}>
             <body>

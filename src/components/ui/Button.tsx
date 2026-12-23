@@ -1,24 +1,16 @@
-import type { FC, ReactNode, ButtonHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 import clsx from 'clsx';
 
-type ButtonVariant = 'white' | 'white2';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    children: ReactNode;
-    variant?: ButtonVariant;
-}
-
-const VARIANT_STYLES: Record<ButtonVariant, string> = {
+const VARIANT_STYLES = {
     white: 'bg-white text-neutral-2 hover:bg-brand-1 hover:text-neutral-4',
     white2: 'bg-white text-neutral-2 hover:text-white hover:bg-[#1AC4E6]',
 };
 
-const Button: FC<ButtonProps> = ({
-    children,
-    className,
-    variant = 'white',
-    ...props
-}) => (
+interface ButtonProps extends ComponentProps<'button'> {
+    variant?: keyof typeof VARIANT_STYLES;
+}
+
+const Button = ({ className, variant = 'white', ...props }: ButtonProps) => (
     <button
         type="button"
         {...props}
@@ -29,9 +21,7 @@ const Button: FC<ButtonProps> = ({
             VARIANT_STYLES[variant],
             className,
         )}
-    >
-        {children}
-    </button>
+    />
 );
 
 export default Button;

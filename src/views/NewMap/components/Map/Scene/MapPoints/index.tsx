@@ -1,4 +1,3 @@
-import type { FC } from 'react';
 import { useTexture } from '@react-three/drei';
 import { Euler, Vector3, type Texture } from 'three';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -67,7 +66,7 @@ function IconMarkers(props: MarkersProps) {
     return <Markers {...props} icon={icon} />;
 }
 
-const MapPoints: FC<MapPointsProps> = ({ showPlaces, ...props }) => (
+const MapPoints = ({ showPlaces, ...props }: MapPointsProps) => (
     <>
         <ErrorBoundary fallback={<Markers {...props} icon={null} />}>
             <IconMarkers {...props} />

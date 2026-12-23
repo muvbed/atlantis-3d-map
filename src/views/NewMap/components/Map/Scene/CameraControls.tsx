@@ -1,10 +1,4 @@
-import {
-    useCallback,
-    useImperativeHandle,
-    useLayoutEffect,
-    useRef,
-    type Ref,
-} from 'react';
+import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react';
 import {
     CameraControls as DreiCameraControls,
     CameraControlsImpl,
@@ -24,20 +18,6 @@ const FLIGHT_SMOOTH_TIME = 0.08;
 const DRAGGING_SMOOTH_TIME = 0.06;
 const MAX_FRAME_TIME = 0.1;
 
-const MOUSE_BUTTONS = {
-    left: ACTION.SCREEN_PAN,
-    middle: ACTION.DOLLY,
-    right: ACTION.ROTATE,
-    wheel: ACTION.DOLLY,
-};
-
-const TOUCHES = {
-    one: ACTION.TOUCH_SCREEN_PAN,
-    two: ACTION.TOUCH_DOLLY_ROTATE,
-    three: ACTION.NONE,
-};
-
-const lookAt = new Vector3();
 const changeTarget = new Vector3();
 
 class GroundedControls extends CameraControlsImpl {
@@ -50,15 +30,14 @@ class GroundedControls extends CameraControlsImpl {
 
         if (height === position.y) return updated;
 
-        this.getTarget(lookAt, false);
-        void this.setLookAt(
-            position.x,
-            height,
-            position.z,
-            lookAt.x,
-            lookAt.y,
-            lookAt.z,
-        );
+        const { _spherical: current, _sphericalEnd: end } = this;
+        const { theta } = current;
+
+        current.setFromVector3(position.setY(height).sub(this._target));
+        current.theta = theta;
+        end.phi = Math.min(end.phi, current.phi);
+        end.radius = Math.max(end.radius, current.radius);
+        this._needsUpdate = true;
 
         return super.update(0);
     }
@@ -71,6 +50,7 @@ export interface CameraControlsHandle {
 interface CameraControlsProps {
     ref: Ref<CameraControlsHandle>;
     ground: Ground;
+    flying: boolean;
     onChange: (position: Vector3, target: Vector3) => void;
     onMovingChange: (moving: boolean) => void;
 }
@@ -78,6 +58,7 @@ interface CameraControlsProps {
 export function CameraControls({
     ref,
     ground,
+    flying,
     onChange,
     onMovingChange,
 }: CameraControlsProps) {
@@ -105,9 +86,6 @@ export function CameraControls({
                 const position = new Vector3(...view.position);
 
                 position.y = ground.clampHeight(position);
-                onMovingChange(true);
-                controls.enabled = false;
-                controls.smoothTime = FLIGHT_SMOOTH_TIME;
 
                 const arrival = controls.setLookAt(
                     position.x,
@@ -119,15 +97,12 @@ export function CameraControls({
 
                 controls.normalizeRotations();
                 await arrival;
-                controls.smoothTime = SMOOTH_TIME;
-                controls.enabled = true;
-                onMovingChange(false);
             },
         }),
-        [ground, onMovingChange],
+        [ground],
     );
 
-    const handleChange = useCallback(() => {
+    const handleChange = () => {
         const controls = controlsRef.current;
 
         if (controls)
@@ -135,7 +110,7 @@ export function CameraControls({
                 controls.camera.position,
                 controls.getTarget(changeTarget, false),
             );
-    }, [onChange]);
+    };
 
     return (
         <DreiCameraControls
@@ -146,11 +121,14 @@ export function CameraControls({
             maxDistance={CAMERA_DISTANCE.max}
             minPolarAngle={Math.PI * 0.03}
             maxPolarAngle={Math.PI * 0.45}
-            smoothTime={SMOOTH_TIME}
+            smoothTime={flying ? FLIGHT_SMOOTH_TIME : SMOOTH_TIME}
             draggingSmoothTime={DRAGGING_SMOOTH_TIME}
             dollySpeed={0.8}
-            mouseButtons={MOUSE_BUTTONS}
-            touches={TOUCHES}
+            mouseButtons-left={flying ? ACTION.NONE : ACTION.SCREEN_PAN}
+            mouseButtons-right={ACTION.ROTATE}
+            touches-one={flying ? ACTION.NONE : ACTION.TOUCH_SCREEN_PAN}
+            touches-two={ACTION.TOUCH_DOLLY_ROTATE}
+            touches-three={ACTION.NONE}
             onChange={handleChange}
             onStart={() => onMovingChange(true)}
             onEnd={() => onMovingChange(false)}

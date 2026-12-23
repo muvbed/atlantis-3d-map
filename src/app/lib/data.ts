@@ -61,9 +61,7 @@ export const getCardsInfo = async (
     if (!api) throw new Error('NEXT_PUBLIC_API_LINK is missing');
 
     const base = api.endsWith('/') ? api : api + '/';
-    const url = new URL('map/enterprises/', base);
-
-    url.searchParams.set('lang', lang);
+    const url = new URL(`map/enterprises/?lang=${lang}`, base);
     const response = await fetch(url, { signal });
 
     if (!response.ok) throw new Error(`Cards API HTTP ${response.status}`);

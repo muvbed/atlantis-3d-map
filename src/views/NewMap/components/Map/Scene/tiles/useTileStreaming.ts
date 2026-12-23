@@ -18,29 +18,31 @@ export function useTileStreaming(
 
     useFrame(({ camera, clock }) => {
         const streamer = streamerRef.current;
-
-        if (!streamer || streamer.tiles.length === 0) return;
-
         const now = clock.elapsedTime;
 
-        if (!paused && now - lastAnalysisRef.current > ANALYSIS_INTERVAL) {
-            lastAnalysisRef.current = now;
+        if (
+            !streamer ||
+            paused ||
+            now - lastAnalysisRef.current <= ANALYSIS_INTERVAL
+        )
+            return;
 
-            camera.updateMatrixWorld();
-            frustum.setFromProjectionMatrix(
-                viewProjection.multiplyMatrices(
-                    camera.projectionMatrix,
-                    camera.matrixWorldInverse,
-                ),
-            );
+        lastAnalysisRef.current = now;
 
-            streamer.update(
-                ({ mesh, center }) =>
-                    frustum.intersectsObject(mesh)
-                        ? center.distanceTo(camera.position)
-                        : null,
-                detail,
-            );
-        }
+        camera.updateMatrixWorld();
+        frustum.setFromProjectionMatrix(
+            viewProjection.multiplyMatrices(
+                camera.projectionMatrix,
+                camera.matrixWorldInverse,
+            ),
+        );
+
+        streamer.update(
+            ({ mesh, center }) =>
+                frustum.intersectsObject(mesh)
+                    ? center.distanceTo(camera.position)
+                    : null,
+            detail,
+        );
     });
 }

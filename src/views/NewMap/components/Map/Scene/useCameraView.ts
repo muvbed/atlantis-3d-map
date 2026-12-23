@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import type { Vector3 } from 'three';
 import {
     CAMERA_DEFAULT,
@@ -18,19 +18,17 @@ export function useCameraView() {
     const [atOverview, setAtOverview] = useState(true);
     const [moving, setMoving] = useState(false);
 
-    const handleChange = useCallback((position: Vector3, target: Vector3) => {
-        setDetail(position.distanceTo(target) < DETAIL_MODE_DISTANCE);
-        setAtOverview(
-            isNear(position, CAMERA_DEFAULT.position) &&
-                isNear(target, CAMERA_DEFAULT.target),
-        );
-    }, []);
-
     return {
         detail,
         atOverview,
         moving,
-        onChange: handleChange,
         onMovingChange: setMoving,
+        onChange(position: Vector3, target: Vector3) {
+            setDetail(position.distanceTo(target) < DETAIL_MODE_DISTANCE);
+            setAtOverview(
+                isNear(position, CAMERA_DEFAULT.position) &&
+                    isNear(target, CAMERA_DEFAULT.target),
+            );
+        },
     };
 }

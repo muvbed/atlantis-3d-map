@@ -1,4 +1,3 @@
-import type { FC } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { MapFailure } from '@/views/NewMap/components/Map/MapFailure';
@@ -7,10 +6,10 @@ import Scene from '@/views/NewMap/components/Map/Scene';
 import type { CardsInfo } from '@/app/lib/types/types';
 
 interface MapProps {
-    mapCardsData: CardsInfo | null;
+    mapCardsData?: CardsInfo;
 }
 
-const Map: FC<MapProps> = ({ mapCardsData }) => (
+const Map = ({ mapCardsData }: MapProps) => (
     <div className="h-dvh w-screen">
         <ErrorBoundary fallback={<MapFailure />}>
             <Scene mapCardsData={mapCardsData} />

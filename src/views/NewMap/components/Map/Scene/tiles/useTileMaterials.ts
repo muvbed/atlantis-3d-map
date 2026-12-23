@@ -13,9 +13,9 @@ import {
 import { createTileMaterial } from '@/views/NewMap/components/Map/Scene/tiles/material';
 import { createFieldUniforms } from '@/views/NewMap/components/Map/Scene/tiles/fieldUniforms';
 import { supportsTexture } from '@/views/NewMap/components/Map/Scene/tiles/limits';
-import {
-    useMapTextures,
-    type TextureLease,
+import type {
+    MapTextures,
+    TextureLease,
 } from '@/views/NewMap/components/Map/Scene/tiles/mapTextures';
 import { findTile } from '@/views/NewMap/components/Map/Scene/tiles/config';
 import {
@@ -32,11 +32,11 @@ export type BaseStatus = 'ready' | 'failed';
 
 export function useTileMaterials(
     model: THREE.Object3D,
+    textures: MapTextures,
     activeFields: readonly Field[],
     onSettled?: (status: BaseStatus) => void,
 ) {
     const gl = useThree(state => state.gl);
-    const textures = useMapTextures();
     const timeRef = useRef({ value: 0 });
     const [fields] = useState(() => createFieldUniforms(FIELD_COLORS));
     const streamerRef = useRef<TileStreamer<TileView> | null>(null);

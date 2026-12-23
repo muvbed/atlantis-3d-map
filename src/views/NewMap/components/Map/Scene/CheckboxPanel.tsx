@@ -1,4 +1,3 @@
-import type { FC } from 'react';
 import { Checkbox, Field, Label } from '@headlessui/react';
 import { useLanguage } from '@/hooks/useLanguage';
 import {
@@ -11,10 +10,13 @@ import {
 const textStyle =
     'cursor-pointer font-sans text-xs text-white transition-colors hover:text-gray-200 md:text-sm';
 
-export const CheckboxPanel: FC<{
+export const CheckboxPanel = ({
+    activeFields,
+    onFieldsChange,
+}: {
     activeFields: MapField[];
     onFieldsChange: (fields: MapField[]) => void;
-}> = ({ activeFields, onFieldsChange }) => {
+}) => {
     const { t } = useLanguage();
 
     return (
@@ -27,8 +29,7 @@ export const CheckboxPanel: FC<{
             }}
         >
             <div className="flex flex-col">
-                {FIELD_OPTIONS.map(option => {
-                    const { field, color } = option;
+                {FIELD_OPTIONS.map(({ field, color, label }) => {
                     const checked =
                         field === 'all'
                             ? allFieldsActive(activeFields)
@@ -61,7 +62,7 @@ export const CheckboxPanel: FC<{
                                 )}
                             </Checkbox>
                             <Label className={textStyle}>
-                                {t(option.label.ru, option.label.en)}
+                                {t(label.ru, label.en)}
                             </Label>
                         </Field>
                     );

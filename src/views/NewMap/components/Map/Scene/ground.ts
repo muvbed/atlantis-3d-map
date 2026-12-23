@@ -1,5 +1,4 @@
-import { Box3, Raycaster, Vector3 } from 'three';
-import type { Intersection, Mesh, Object3D } from 'three';
+import { Box3, Raycaster, Vector3, type Mesh, type Object3D } from 'three';
 
 type Surface = {
     mesh: Mesh;
@@ -11,7 +10,6 @@ export const isMesh = (object: Object3D): object is Mesh => 'isMesh' in object;
 export function createGround() {
     const groups = new Map<Object3D, Surface[]>();
     const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
-    const hits: Intersection[] = [];
     let highest = 0;
     let lastX = NaN;
     let lastZ = NaN;
@@ -33,17 +31,8 @@ export function createGround() {
 
         root.updateWorldMatrix(true, true);
         root.traverse(mesh => {
-            if (!isMesh(mesh)) return;
-
-            const geometry = mesh.geometry;
-
-            if (!geometry.boundingBox) geometry.computeBoundingBox();
-
-            const box = new Box3()
-                .copy(geometry.boundingBox!)
-                .applyMatrix4(mesh.matrixWorld);
-
-            surfaces.push({ mesh, box });
+            if (isMesh(mesh))
+                surfaces.push({ mesh, box: new Box3().setFromObject(mesh) });
         });
         groups.set(root, surfaces);
         invalidate();
@@ -74,14 +63,12 @@ export function createGround() {
                 )
                     continue;
 
-                hits.length = 0;
-                ray.intersectObject(mesh, false, hits);
+                const [hit] = ray.intersectObject(mesh, false);
 
-                if (hits.length) height = Math.max(height, hits[0].point.y);
+                if (hit) height = Math.max(height, hit.point.y);
             }
         }
 
-        hits.length = 0;
         lastX = x;
         lastZ = z;
         lastHeight = height;

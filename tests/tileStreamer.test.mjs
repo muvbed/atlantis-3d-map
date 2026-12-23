@@ -192,7 +192,11 @@ test('dispose releases every texture', async () => {
     add(100);
     update();
     await finish();
+
+    const loaded = leases.length;
+
     streamer.dispose();
+    update();
     assert.ok(leases.every(lease => lease.released === 1));
-    assert.equal(streamer.tiles.length, 0);
+    assert.equal(leases.length, loaded);
 });

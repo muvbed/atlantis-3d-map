@@ -77,8 +77,6 @@ export function createTileStreamer<T>({
     }
 
     return {
-        tiles: tiles as readonly Tile<T>[],
-
         add(init: TileInit<T>) {
             tiles.push({
                 ...init,

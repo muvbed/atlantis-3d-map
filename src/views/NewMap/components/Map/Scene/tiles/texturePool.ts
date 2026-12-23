@@ -1,5 +1,3 @@
-type Resource = { dispose(): void };
-
 type Entry<T> = {
     task: Promise<T>;
     value?: T;
@@ -9,26 +7,23 @@ type Entry<T> = {
 
 export type Lease<T> = { ready: Promise<T>; release(): void };
 
-export function createTexturePool<T extends Resource>(
+export function createTexturePool<T extends { dispose(): void }>(
     load: (key: string) => Promise<T>,
     sizeOf: (value: T) => number,
     budget: number,
 ) {
     const entries = new Map<string, Entry<T>>();
     let bytes = 0;
-    let disposed = false;
-
-    function drop(key: string, entry: Entry<T>) {
-        entries.delete(key);
-        bytes -= entry.bytes;
-        entry.value?.dispose();
-    }
 
     function trim() {
         for (const [key, entry] of entries) {
             if (bytes <= budget) return;
 
-            if (entry.refs === 0 && entry.value) drop(key, entry);
+            if (entry.refs === 0 && entry.value) {
+                entries.delete(key);
+                bytes -= entry.bytes;
+                entry.value.dispose();
+            }
         }
     }
 
@@ -37,8 +32,6 @@ export function createTexturePool<T extends Resource>(
 
         entry.task.then(
             value => {
-                if (disposed) return value.dispose();
-
                 entry.value = value;
                 entry.bytes = sizeOf(value);
                 bytes += entry.bytes;
@@ -73,11 +66,6 @@ export function createTexturePool<T extends Resource>(
                 if (refs > 0) used += bytes;
 
             return used < budget;
-        },
-        dispose() {
-            disposed = true;
-
-            for (const [key, entry] of entries) drop(key, entry);
         },
     };
 }

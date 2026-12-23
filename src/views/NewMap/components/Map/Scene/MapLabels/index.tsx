@@ -27,10 +27,7 @@ const MapLabels = ({ shown }: { shown: boolean }) => {
                     position={item.position}
                     rotation={[-Math.PI / 2, 0, item.rotation]}
                     fontSize={item.size}
-                    font={'TT-Travels-Text-Regular.ttf'}
-                    color="#FFFFFF"
-                    anchorX="center"
-                    anchorY="middle"
+                    font="TT-Travels-Text-Regular.ttf"
                     key={index}
                 >
                     {t(item.text.ru, item.text.en)}
@@ -38,9 +35,7 @@ const MapLabels = ({ shown }: { shown: boolean }) => {
                         ref={material => {
                             if (material) materials.current[index] = material;
                         }}
-                        color="#FFFFFF"
                         transparent
-                        opacity={0}
                     />
                 </Text>
             ))}

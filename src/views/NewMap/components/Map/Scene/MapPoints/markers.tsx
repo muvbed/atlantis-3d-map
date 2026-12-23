@@ -82,11 +82,9 @@ function GlowSpheres({
             <mesh scale={2} geometry={SPHERE}>
                 <meshStandardMaterial
                     ref={glow}
-                    color={'#FFFFFF'}
                     transparent
-                    opacity={GLOW_OPACITY}
                     depthWrite={false}
-                    emissive={'#FFFFFF'}
+                    emissive="#FFFFFF"
                     emissiveIntensity={hovered ? 1 : 0.2}
                 />
             </mesh>
@@ -94,10 +92,9 @@ function GlowSpheres({
             <mesh geometry={SPHERE}>
                 <meshStandardMaterial
                     ref={core}
-                    color={'#FFFFFF'}
                     transparent
                     depthWrite={false}
-                    emissive={'#FFFFFF'}
+                    emissive="#FFFFFF"
                     emissiveIntensity={hovered ? 2 : 0.5}
                 />
             </mesh>

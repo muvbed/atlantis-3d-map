@@ -2,8 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createTexturePool } from '../src/views/NewMap/components/Map/Scene/tiles/texturePool.ts';
 
-const flush = () => new Promise(resolve => setImmediate(resolve));
-
 function setup(budget) {
     const starts = [];
     const drops = [];
@@ -81,17 +79,4 @@ test('a failed key can be requested again', async () => {
 
     await load('A');
     assert.deepEqual(starts, ['A', 'A']);
-});
-
-test('dispose drops everything, including textures that arrive later', async () => {
-    const { pool, drops, pending, load } = setup(20);
-
-    await load('A');
-    pool.acquire('B');
-    pool.dispose();
-    assert.deepEqual(drops, ['A']);
-
-    pending.get('B').finish();
-    await flush();
-    assert.deepEqual(drops, ['A', 'B']);
 });

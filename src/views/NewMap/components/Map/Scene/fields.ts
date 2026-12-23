@@ -11,8 +11,6 @@ export const FIELD_COLORS = {
     gb: '#b97990',
 };
 
-export type FieldGroupType = keyof typeof FIELD_COLORS;
-
 export const FIELD_OPTIONS = [
     {
         field: 'r',

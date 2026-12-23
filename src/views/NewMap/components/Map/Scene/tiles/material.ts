@@ -136,7 +136,7 @@ export function createTileMaterial({
           ? texture2D(mapHigh, vUvDetail)
           : texture2D(map, vMapUv);
 
-        if (overseas > 0.5) texel.rgb = vec3(0.0, 0.08, 0.0) * pow(texel.r + 0.5, 2.5);
+        if (overseas > 0.5) texel.rgb = vec3(0.036, 0.053, 0.069) * pow(texel.r + 0.5, 2.5);
 
         diffuseColor *= texel;
         diffuseColor.rgb *= mix(

@@ -9,7 +9,7 @@ export const BUILDING_MODEL_PATHS = [
     'models/bsu1.glb',
     'models/bsu2.glb',
     'models/AMilk_Build.glb',
-] as const;
+];
 
 export const preloadModels = () => {
     if (typeof window === 'undefined') return;
