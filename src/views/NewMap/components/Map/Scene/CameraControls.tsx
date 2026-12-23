@@ -32,8 +32,8 @@ const MOUSE_BUTTONS = {
 };
 
 const TOUCHES = {
-    one: ACTION.TOUCH_ROTATE,
-    two: ACTION.TOUCH_DOLLY_SCREEN_PAN as CameraControlsImpl['touches']['two'],
+    one: ACTION.TOUCH_SCREEN_PAN,
+    two: ACTION.TOUCH_DOLLY_ROTATE,
     three: ACTION.NONE,
 };
 
